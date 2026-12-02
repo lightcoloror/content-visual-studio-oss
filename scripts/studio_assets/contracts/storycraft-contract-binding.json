@@ -4,7 +4,7 @@
     {
       "contract_id": "content-fact-card.v0",
       "relative_path": "schemas/content-fact-card.v0.schema.json",
-      "sha256": "039423a2c8192284e8a2e594d105e31675ff0284c407455014919599a79ea648"
+      "sha256": "39380db5c8a63bb2530e1c7fcefb19c13f045c4fe3f56093b73261b1e87b3a12"
     },
     {
       "contract_id": "case-video-initial-draft-review.v1",

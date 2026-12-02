@@ -10,6 +10,7 @@
     "content_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{5,79}$" },
     "synthetic_only": { "type": "boolean" },
     "revision_id": { "type": "string", "pattern": "^fact-rev-[a-z0-9][a-z0-9-]{5,63}$" },
+    "demand_proof": { "$ref": "#/$defs/demand_proof" },
     "canonical_status": { "enum": ["draft", "locked_for_draft", "superseded"] },
     "supersedes_revision_id": { "type": "string", "pattern": "^fact-rev-[a-z0-9][a-z0-9-]{5,63}$" },
     "source_precedence": {
@@ -78,6 +79,72 @@
     }
   },
   "$defs": {
+    "demand_proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic_kind",
+        "evidence_mode",
+        "dropdown_matched",
+        "organic_post_count"
+      ],
+      "properties": {
+        "topic_kind": {
+          "enum": [
+            "search_seo",
+            "direct_question",
+            "personal_experience",
+            "opinion_or_memo",
+            "case_study",
+            "other"
+          ]
+        },
+        "evidence_mode": {
+          "enum": [
+            "verified_search",
+            "user_real_question",
+            "hypothesis",
+            "platform_ai_only"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "platforms_checked": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "dropdown_matched": {
+          "type": "boolean"
+        },
+        "organic_post_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "real_comment_samples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "non_search_override_confirmed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        }
+      }
+    },
     "gate": { "enum": ["pass", "needs-review", "blocked"] },
     "quantitativeScope": {
       "type": "object",
