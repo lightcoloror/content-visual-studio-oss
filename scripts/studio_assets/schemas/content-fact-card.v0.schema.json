@@ -64,6 +64,7 @@
     },
     "unknowns": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "forbidden_claims": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "demand_proof": { "$ref": "#/$defs/demandProof" },
     "gates": {
       "type": "object",
       "additionalProperties": false,
@@ -78,6 +79,63 @@
     }
   },
   "$defs": {
+    "demandProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic_kind", "evidence_mode", "dropdown_matched", "organic_post_count"],
+      "properties": {
+        "topic_kind": {
+          "enum": ["search_seo", "direct_question", "personal_experience", "opinion_or_memo", "case_study", "other"]
+        },
+        "evidence_mode": {
+          "enum": ["verified_search", "user_real_question", "hypothesis", "platform_ai_only"]
+        },
+        "query": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "platforms_checked": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+        },
+        "dropdown_matched": { "type": "boolean" },
+        "organic_post_count": { "type": "integer", "minimum": 0 },
+        "real_comment_samples": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 400 }
+        },
+        "non_search_override_confirmed": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "content_role": {
+          "enum": ["search_trust_anchor", "public_reach_breaker", "debunk_ai_myth"]
+        },
+        "benchmark_samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sample_id", "account_type", "allowed_use"],
+            "properties": {
+              "sample_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "account_type": {
+                "enum": [
+                  "paid_ad_or_mcn",
+                  "ai_digital_human",
+                  "sales_pitch_peer",
+                  "personal_broker_organic",
+                  "organic_user_question"
+                ]
+              },
+              "allowed_use": {
+                "enum": ["shell_benchmark_only", "debunk_specimen", "organic_demand_proof"]
+              },
+              "like_count": { "type": "integer", "minimum": 0 },
+              "save_count": { "type": "integer", "minimum": 0 },
+              "ai_suspect": { "type": "boolean" },
+              "notes": { "type": "string", "maxLength": 300 }
+            }
+          }
+        }
+      }
+    },
     "gate": { "enum": ["pass", "needs-review", "blocked"] },
     "quantitativeScope": {
       "type": "object",
@@ -166,6 +224,19 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "retirement_reason": { "type": "string", "minLength": 1 },
+        "source_class": {
+          "enum": [
+            "primary_official",
+            "clinical_guideline",
+            "clause_or_law",
+            "creator_direct_practice",
+            "benchmark_peer_video",
+            "ai_generated_or_unverified"
+          ]
+        },
+        "allowed_use": {
+          "enum": ["fact_proof", "shell_benchmark_only", "debunk_specimen"]
+        },
         "rights": { "$ref": "#/$defs/evidenceRights" }
       },
       "allOf": [

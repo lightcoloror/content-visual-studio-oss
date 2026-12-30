@@ -101,6 +101,46 @@ class CaseVideoScriptAdapterTests(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.temp_root, ignore_errors=True)
 
+    def test_demand_proof_and_benchmark_contract(self) -> None:
+        schema_path = "schemas/content-fact-card.v0.schema.json"
+        schema = read_json(ROOT / schema_path)
+        self.assertEqual(schema, read_json(SCRIPTS / "studio_assets" / schema_path))
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        fact_card = read_json(FACT_CARD)
+        validator.validate(fact_card)
+        fact_card["demand_proof"] = {
+            "topic_kind": "direct_question",
+            "evidence_mode": "hypothesis",
+            "dropdown_matched": False,
+            "organic_post_count": 0,
+            "content_role": "search_trust_anchor",
+            "benchmark_samples": [{
+                "sample_id": "synthetic-sample",
+                "account_type": "ai_digital_human",
+                "allowed_use": "shell_benchmark_only",
+            }],
+        }
+        reference = fact_card["facts"][0]["evidence_refs"][0]
+        reference.update(source_class="benchmark_peer_video", allowed_use="shell_benchmark_only")
+        validator.validate(fact_card)
+        sample = fact_card["demand_proof"]["benchmark_samples"][0]
+        sample["allowed_use"] = "fact_proof"
+        self.assertFalse(validator.is_valid(fact_card))
+
+    def test_benchmark_evidence_cannot_support_assertive_text(self) -> None:
+        allowed = {"claim": {"synthetic-claim"}}
+        reference = {"ref_type": "claim", "ref_id": "synthetic-claim"}
+        benchmark = dict(reference, source_class="benchmark_peer_video", allowed_use="shell_benchmark_only")
+        proof = dict(reference, source_class="primary_official", allowed_use="fact_proof")
+        self.assertEqual({("claim", "synthetic-claim")},
+                         CASE_ADAPTER._validate_evidence_refs([benchmark], allowed, "visual reference"))
+        with self.assertRaises(CASE_ADAPTER.CaseScriptError) as caught:
+            CASE_ADAPTER._validate_evidence_refs([benchmark], allowed, "claim", assertive=True)
+        self.assertEqual("case_evidence_not_fact_proof", caught.exception.code)
+        self.assertEqual({("claim", "synthetic-claim")},
+                         CASE_ADAPTER._validate_evidence_refs([proof], allowed, "claim", assertive=True))
+
     def test_real_fact_card_requires_canonical_revision(self) -> None:
         fact_card = copy.deepcopy(read_json(FACT_CARD))
         fact_card["synthetic_only"] = False

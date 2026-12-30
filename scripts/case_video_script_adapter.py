@@ -475,6 +475,14 @@ def _validate_evidence_refs(
 ) -> set[tuple[str, str]]:
     resolved: set[tuple[str, str]] = set()
     for reference in references:
+        if assertive and (
+            reference.get("allowed_use") in {"shell_benchmark_only", "debunk_specimen"}
+            or reference.get("source_class") in {"benchmark_peer_video", "ai_generated_or_unverified"}
+        ):
+            raise CaseScriptError(
+                "case_evidence_not_fact_proof",
+                f"{label} references material limited to benchmarking or review",
+            )
         kind, identifier = _ref_key(reference)
         if identifier not in allowed.get(kind, set()):
             raise CaseScriptError(
