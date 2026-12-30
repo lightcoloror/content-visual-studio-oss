@@ -443,3 +443,9 @@ See [the original four test contracts, explicit external inputs and verification
 ## Visual-profile regression source reference
 
 See [complete five-method source and explicit workspace input](docs/visual-profile-regression-source.md). Controlled imports are checked; actual profiles, contrast validator and original scenarios remain unverified.
+
+## About the Author
+
+I’m [Bingcan (Lucas) Huang](https://tuyujia.com.cn/acan/), an insurance broker with a background in Chinese medicine who builds software with AI in his spare time.
+
+You can also browse [my other tools](https://tuyujia.com.cn/acan/tools.html) or read [how I got here](https://tuyujia.com.cn/acan/cv/index.html).
