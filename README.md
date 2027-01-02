@@ -1,5 +1,39 @@
 # Content Visual Studio
 
+[English](README.md) · [中文](README.zh-CN.md) · [More Open-Source Tools](https://tuyujia.com.cn/acan/tools.html#repos)
+
+Offline hash-bound evidence-to-content, editorial review-bundle, and visual-contract toolkit that blocks unverified candidates and demand-benchmark samples from shipping as facts.
+
+## 30-Second Problem
+
+Turning research notes into video scripts, long-form articles, or social cards breaks down in three predictable ways:
+
+1. **Unverified candidates or benchmark samples sneak into final copy**: unreviewed clues or competitor tear-down benchmarks get cited as verified facts (`6ba362ec` explicitly distinguishes demand benchmarks from fact evidence).
+2. **Editorial decisions drift from timelines and visuals**: script edits, cue decisions, and HTML `data-semantic-id` anchors live in disconnected files.
+3. **Formatters write into package directories or bypass gates**: scripts mutate installed paths or export HTML before privacy, human-voice, and typography checks run.
+
+`content-visual-studio` provides **19 isolated offline CLIs** with SHA-256 bindings, fail-closed fact gates, and append-only review decisions in an explicit workspace.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Upstream Research / Candidate Pack (SHA-256 Bound)"] --> B{"Fact & Purpose Gate (Blocks Unverified & Benchmark-as-Fact)"}
+    B -- "Verified / Explicit Review Draft" --> C["Drafts & Fact-Card Projections (content-studio-research / synthesis)"]
+    C --> D["Local Review Bundle & Cue History (content-studio-review · Append-Only)"]
+    D --> E["HTML / WeChat Layout & Visual Lock Contracts (content-studio-visual / visual-lock)"]
+```
+
+## 1-Line Quickstart
+
+> Requires `Python 3.11+` and zero sibling checkouts. Run the contract self-check and build a bounded local review bundle from the bundled synthetic fixture:
+
+```sh
+git clone https://github.com/lightcoloror/content-visual-studio-oss.git && cd content-visual-studio-oss && python -m pip install -e . && content-studio-research --check-contract-only && content-studio-review build --request fixtures/minimal-review/request.json --allowed-root . --output .local/review-demo/page
+```
+
+## Overview & Boundaries
+
 An offline, file-based evidence-to-content and case-review toolkit. The public
 edition retains the current feature working-source core and its fact, privacy,
 author/read-aloud and compliance boundaries. It includes no real manuscripts,
@@ -18,7 +52,7 @@ contracts and generic discovery configuration are included in the wheel.
 
 Verified research can be converted to a content object, article Markdown/HTML,
 video brief and hash manifest using `content-studio-research --research-output
-<research-output.json> --output-dir <new-output-directory>`. Candidate research
+.local/candidate-demo/research-output.json --output-dir .local/candidate-demo/out`. Candidate research
 is rejected by default. `--allow-unverified-draft` is an explicit review-only
 route that retains blocked fact gates and does not turn candidates into facts.
 `qrp_candidate_adapter.convert_pack` additionally verifies the public QRP offline
@@ -58,11 +92,11 @@ content rights. All examples and acceptance data are synthetic.
    `--fixture examples/synthetic-readiness-question.v1.json`, a new
    `--output-root` and an explicit `--closure-run-id`.
 2. Retain the producer's emitted manifest SHA-256. Pass the pack path and that
-   exact hash to `content-studio-candidate --pack <pack.json>
-   --expected-pack-sha256 <reviewed-hash> --allow-unverified-draft
-   --output-dir <new-directory>`.
-3. Run `content-studio-visual render-html --article <new-directory>/article.md
-   --output <new-directory>/article.html --title "Synthetic candidate review"`.
+   exact hash to `content-studio-candidate --pack .local/candidate-demo/pack.json
+   --expected-pack-sha256 sha256:0000000000000000000000000000000000000000000000000000000000000000 --allow-unverified-draft
+   --output-dir .local/candidate-demo/out` (replace the placeholder digest with the manifest SHA-256 emitted in step 1).
+3. Run `content-studio-visual render-html --article .local/candidate-demo/out/article.md
+   --output .local/candidate-demo/out/article.html --title "Synthetic candidate review"`.
 4. Read the candidate and the unresolved evidence/contradiction fields locally.
    The fact gate remains blocked and human review remains required. The example
    does not supply a real human decision or a publication approval.
@@ -109,14 +143,14 @@ still requires an explicitly supplied `--schema`; this package does not invent
 or bundle the private canonical insurance contract. No browser bridge, font,
 model, audio or CMS binary is added. A mock DOM test is not browser QA.
 
-`python -m build_human_voice_fixture --output-root EXISTING_EMPTY_DIRECTORY`
+`python -m build_human_voice_fixture --output-root .local/voice-fixture`
 regenerates only the bundled fictional case JSON. It is a synthetic text/editing
 contract fixture, not voice cloning, TTS, real author confirmation or publication.
 Its published synthetic inputs are also included in the installed package.
 An explicitly configured human-voice resource directory takes precedence.
 
 The typography collector is included at
-`studio_assets/scripts/typography_gate_collector.mjs` for explicit local use.
+[`scripts/typography_gate_collector.mjs`](scripts/typography_gate_collector.mjs) for explicit local use.
 Its real browser bridges and canonical policy must be supplied and reviewed
 separately. The media-QA registry is a receipt-level contract; passing it does
 not establish that actual media or clinical/insurance statements are correct.
@@ -136,7 +170,7 @@ content-studio-review decide --bundle review-work/page/bundle.json --event event
   --allowed-root . --output review-work
 content-studio-review render-cues --bundle review-work/page/bundle.json \
   --decisions review-work --track track.json --cache review-work/cache \
-  --output review-work/render --video-source /explicit/video/project/root
+  --output review-work/render --video-source ../video-creation-pipeline
 ```
 
 All writes stay inside the review work root: set
@@ -168,6 +202,8 @@ Targeted tests are stdlib `unittest` / pure Node scripts; see
 `docs/candidate-review-tests.md`. The real public-Video byte binding test is an
 explicit skip unless `CONTENT_STUDIO_PUBLIC_VIDEO_ROOT` points at the supplied
 fixed public source.
+
+## Source-Only Regression Appendix
 
 ## Review/cue adapters (0.1.4)
 
@@ -255,7 +291,7 @@ attribution license; the older index's rights remain unverified.
 
 The existing shared-lock and global conformance APIs now use installed resources
 and explicit roots. `content-studio-visual-lock --help` describes the read-only
-check. [Generic contract guide](docs/GLOBAL_VISUAL_CONTRACTS.md). The9 generic
+check. [Generic contract guide](docs/GLOBAL_VISUAL_CONTRACTS.md). The 9 generic
 first-party contracts and empty synthetic authority sample contain no private
 brand registry/tokens/assets. A structural receipt or recorded opt-in metadata
 does not execute a renderer or establish human/source/privacy/publishing consent.
